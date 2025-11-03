@@ -35,12 +35,3 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.6 });
 
 sections.forEach(section => observer.observe(section));
-
-// === Хедер зникає на hero ===
-const header = document.querySelector('header');
-const hero = document.querySelector('#hero');
-
-window.addEventListener('scroll', () => {
-  const heroBottom = hero.getBoundingClientRect().bottom;
-  header.style.opacity = heroBottom < 100 ? '1' : '0';
-});

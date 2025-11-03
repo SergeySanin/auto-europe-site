@@ -3,52 +3,86 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&family=Montserrat:wght@500;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
   <title>Авто з Європи під ключ</title>
   <link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
-  <!-- Відео фон -->
-  <video autoplay muted loop playsinline id="bg-video">
-    <source src="./src/video/driving.mp4" type="video/mp4" />
-  </video>
 
   <!-- Навігація -->
   <header>
-    <nav>
-      <ul>
-        <li><a href="#hero" data-section="hero">Головна</a></li>
-        <li><a href="#services" data-section="services">Послуги</a></li>
-        <li><a href="#catalog" data-section="catalog">Каталог</a></li>
-        <li><a href="#reviews" data-section="reviews">Відгуки</a></li>
-        <li><a href="#contacts" data-section="contacts">Контакти</a></li>
-      </ul>
-    </nav>
+    <div class="container">
+      <nav class="montserrat-medium">
+        <ul>
+          <li><a href="#hero" class="logo">Logo</a></li>
+          <li><a href="#hero" data-section="hero">Головна</a></li>
+          <li><a href="#services" data-section="services">Послуги</a></li>
+          <li><a href="#catalog" data-section="catalog">Каталог</a></li>
+          <li><a href="#reviews" data-section="reviews">Відгуки</a></li>
+          <li><a href="#contacts" data-section="contacts">Контакти</a></li>
+          <button class="btn poppins-bold">Залишити заявку</button>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <!-- Основний контент -->
   <main>
-    <section id="hero" class="reveal">
+    <section id="hero">
+  <!-- Відео фон -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="./src/video/driving.mp4" type="video/mp4" />
+  </video>
       <div class="content">
-        <h1>Підбір авто з Європи під ключ</h1>
-        <p>Перевірка, доставка, митне оформлення, сервіс</p>
-        <button>Залишити заявку</button>
+        <h1 class="reveal inter-black">Підбір авто з Європи під ключ</h1>
+        <p class="reveal inter-medium">Перевірка, доставка, митне оформлення, сервіс</p>
+        <button class="btn inter-bold reveal">Розпочати підбір авто</button>
       </div>
     </section>
 
-    <section id="services" class="reveal">
-      <h2>Наші послуги</h2>
+    <section id="services">
+      <div class="container">
+      <h2 class="section-title inter-bold reveal">Наші послуги</h2>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <img src="./src/img/auto_icon.png" alt="Підбір авто за бюджетом">
+          <p>Підбір авто за бюджетом</p>
+        </div>
+        <div class="service-card reveal">
+          <img src="./src/img/tehno_icon.png" alt="Технічний огляд">
+          <p>Технічний огляд</p>
+        </div>
+        <div class="service-card reveal">
+          <img src="./src/img/bus_icon.png" alt="Доставка з Європи">
+          <p>Доставка з Європи</p>
+        </div>
+        <div class="service-card reveal">
+          <img src="./src/img/docs_icon.png" alt="Митне оформлення">
+          <p>Митне оформлення</p>
+        </div>
+        <div class="service-card reveal">
+          <img src="./src/img/win_icon.png" alt="Сертифікація">
+          <p>Сертифікація</p>
+        </div>
+        <div class="service-card reveal">
+          <img src="./src/img/win_icon.png" alt="Сертифікація">
+          <p>Сертифікація</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <section id="catalog">
+      <h2 class="reveal">Каталог авто</h2>
     </section>
 
-    <section id="catalog" class="reveal">
-      <h2>Каталог авто</h2>
+    <section id="reviews">
+      <h2 class="reveal">Відгуки клієнтів</h2>
     </section>
 
-    <section id="reviews" class="reveal">
-      <h2>Відгуки клієнтів</h2>
-    </section>
-
-    <section id="contacts" class="reveal">
-      <h2>Контакти</h2>
+    <section id="contacts">
+      <h2 class="reveal">Контакти</h2>
     </section>
   </main>
 

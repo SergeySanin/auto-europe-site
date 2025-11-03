@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Авто з Європи під ключ</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <!-- Відео фон -->
+  <video autoplay muted loop playsinline id="bg-video">
+    <source src="./src/video/driving.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Навігація -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#hero" data-section="hero">Головна</a></li>
+        <li><a href="#services" data-section="services">Послуги</a></li>
+        <li><a href="#catalog" data-section="catalog">Каталог</a></li>
+        <li><a href="#reviews" data-section="reviews">Відгуки</a></li>
+        <li><a href="#contacts" data-section="contacts">Контакти</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Основний контент -->
+  <main>
+    <section id="hero" class="reveal">
+      <div class="content">
+        <h1>Підбір авто з Європи під ключ</h1>
+        <p>Перевірка, доставка, митне оформлення, сервіс</p>
+        <button>Залишити заявку</button>
+      </div>
+    </section>
+
+    <section id="services" class="reveal">
+      <h2>Наші послуги</h2>
+    </section>
+
+    <section id="catalog" class="reveal">
+      <h2>Каталог авто</h2>
+    </section>
+
+    <section id="reviews" class="reveal">
+      <h2>Відгуки клієнтів</h2>
+    </section>
+
+    <section id="contacts" class="reveal">
+      <h2>Контакти</h2>
+    </section>
+  </main>
+
+  <footer>© Sergey Sanin</footer>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

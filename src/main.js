@@ -5,14 +5,24 @@ if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
+        // ⏳ невелика затримка для природності
+        setTimeout(() => {
+          entry.target.classList.add('is-visible');
+        }, 300); // 300 мс — можна змінити на 200–600
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.2 });
+  }, { 
+    threshold: 0.2, 
+    rootMargin: '0px 0px -20% 0px' // елемент має зайти трохи глибше у вікно
+  });
 
   revealEls.forEach(el => io.observe(el));
+} else {
+  // fallback для старих браузерів
+  revealEls.forEach(el => el.classList.add('is-visible'));
 }
+
 
 // === Меню, яке ховає кнопку для активної секції ===
 const sections = document.querySelectorAll('section[id]');
@@ -35,3 +45,63 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.6 });
 
 sections.forEach(section => observer.observe(section));
+
+
+// === Плавна поява hero при завантаженні ===
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('#hero .reveal')
+      .forEach(el => el.classList.add('is-visible'));
+  }, 300); // також можна трохи змінити для кращого таймінгу
+});
+
+
+
+
+// === Повноекранні картки послуг ===
+const cards = document.querySelectorAll('.service-card');
+const detail = document.querySelector('#service-detail');
+const detailTitle = document.querySelector('#detail-title');
+const detailText = document.querySelector('#detail-text');
+const servicesGrid = document.querySelector('.services-grid');
+
+const serviceInfo = {
+  0: { title: 'Підбір авто за бюджетом', text: 'Ми допоможемо знайти найкращий автомобіль саме під ваш бюджет. Ви вказуєте суму, а ми підбираємо оптимальні варіанти з Європи, враховуючи стан авто, пробіг, рік випуску та ваші побажання. Проводимо перевірку історії, технічного стану та чесності пробігу. Ви отримуєте готовий список перевірених варіантів без ризику переплат і зайвих витрат.' },
+  1: { title: 'Технічний огляд', text: 'Перед купівлею ми проводимо детальний технічний огляд автомобіля в Європі. Перевіряємо двигун, коробку передач, ходову частину, електроніку, кузов і салон. Фіксуємо всі недоліки та реальний стан авто у звіті з фото й відео. Ви отримуєте повну картину технічного стану, щоб прийняти впевнене рішення про покупку.' },
+  2: { title: 'Доставка з Європи', text: 'Організовуємо повну логістику доставки автомобіля з будь-якої країни Європи до України. Беремо на себе всі етапи — від оформлення документів до транспортування авто автовозом чи своїм ходом. Ви отримуєте автомобіль швидко, безпечно та без зайвих турбот, з гарантією збереження його стану під час перевезення.' },
+  3: { title: 'Митне оформлення', text: 'Повністю беремо на себе процес розмитнення автомобіля. Готуємо всі необхідні документи, розраховуємо вартість митних платежів, супроводжуємо авто під час проходження митниці. Ви економите час і уникаєте бюрократії — отримуєте авто, готове до офіційної реєстрації в Україні.' },
+  4: { title: 'Сертифікація', text: 'Після доставки ми проводимо повну сертифікацію автомобіля відповідно до українських стандартів. Перевіряємо технічний стан, екологічні норми та відповідність вимогам безпеки. Готуємо всі документи для реєстрації в сервісному центрі МВС. Ви отримуєте авто, повністю готове до експлуатації на території України.' },
+  5: { title: 'Страхування', text: 'Допоможемо оформити надійне страхування для вашого авто — як обов’язкове (ОСЦПВ), так і добровільне (КАСКО). Підберемо найвигідніші умови серед перевірених страхових компаній, пояснимо всі деталі договору та супроводимо під час оформлення. Ви отримуєте повний захист від непередбачуваних ситуацій уже з першого дня володіння автомобілем.' }
+};
+
+// === Відкриття картки ===
+cards.forEach((card, i) => {
+  card.addEventListener('click', () => {
+    // Прибираємо попередній напрямок
+    detail.classList.remove('from-left', 'from-right', 'from-top', 'from-bottom');
+
+    // Визначаємо напрям появи
+    if (i === 0 || i === 3) detail.classList.add('from-left');
+    else if (i === 1) detail.classList.add('from-top');
+    else if (i === 2 || i === 4) detail.classList.add('from-right');
+    else if (i === 5) detail.classList.add('from-bottom');
+
+    // Наповнення текстом
+    detailTitle.textContent = serviceInfo[i].title;
+    detailText.textContent = serviceInfo[i].text;
+
+    // Показуємо картку
+    detail.classList.add('active');
+    servicesGrid.classList.add('inactive');
+  });
+});
+
+// === Закриття при кліку поза карткою ===
+detail.addEventListener('click', (e) => {
+  if (e.target === detail) {
+    detail.classList.remove('active');
+    servicesGrid.classList.remove('inactive');
+  }
+});
+
+

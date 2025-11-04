@@ -104,4 +104,17 @@ detail.addEventListener('click', (e) => {
   }
 });
 
-
+  new Splide('#catalog-slider', {
+    type: 'loop',
+    perPage: 3,
+    focus: 'center',
+    autoplay: true,
+    interval: 3000,
+    pauseOnHover: true,
+    speed: 1000,
+    gap: '2rem',
+    breakpoints: {
+      768: { perPage: 1 },
+      1024: { perPage: 2 },
+    },
+  }).mount();

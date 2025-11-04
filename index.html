@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&family=Montserrat:wght@500;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
   <title>Авто з Європи під ключ</title>
-  <link rel="stylesheet" href="./src/style.css" />
+  <!-- Slider -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/css/splide.min.css">
+<!--Мої стилі-->
+<link rel="stylesheet" href="./src/style.css" />
 </head>
 <body>
 
@@ -14,7 +17,12 @@
     <div class="container">
       <nav class="montserrat-medium">
         <ul>
-          <li><a href="#hero" class="logo">Logo</a></li>
+          <li class="logo">
+            <a href="#hero" class="logo-link">
+              <img src="./src/img/logo.png" alt="AutoEurope Ukraine logo" class="logo-img">
+              <span class="logo-text">AutoEurope Ukraine</span>
+            </a>
+          </li>
           <li><a href="#hero" data-section="hero">Головна</a></li>
           <li><a href="#services" data-section="services">Послуги</a></li>
           <li><a href="#catalog" data-section="catalog">Каталог</a></li>
@@ -65,7 +73,7 @@
           <p>Сертифікація</p>
         </div>
         <div class="service-card reveal">
-          <img src="./src/img/win_icon.png" alt="Сертифікація">
+          <img src="./src/img/save_icon.png" alt="Сертифікація">
           <p>Страхування</p>
         </div>
       </div>
@@ -81,9 +89,62 @@
   </section>
 
 
-    <section id="catalog">
-      <h2 class="reveal">Каталог авто</h2>
-    </section>
+<section id="catalog">
+  <div class="container">
+    <h2 class="inter-black">Каталог прикладів</h2>
+    <p class="inter-medium subtitle">Приклади автомобілів, які ми допомогли придбати нашим клієнтам</p>
+    <div class="splide" id="catalog-slider">
+      <div class="splide__track">
+        <ul class="splide__list">
+          <li class="splide__slide">
+            <div class="car-card">
+            <img src="./src/img/bmw-x5.jpg" alt="BMW X5">
+            <h3>BMW X5</h3>
+            <ul>
+              <li><span>Пробіг:</span> 5 700 км</li>
+              <li><span>Обʼєм двигуна:</span> 1.2 л</li>
+              <li><span>Рік:</span> 2020</li>
+              <li><span>КПП:</span> Автомат</li>
+              <li><span>Ціна:</span> €42,000</li>
+            </ul>
+            <button class="btn">Залишити заявку</button>
+            </div>
+          </li>
+
+          <li class="splide__slide">      
+            <div class="car-card">
+            <img src="./src/img/mercedes-cclass.jpg" alt="Mercedes-Benz C-Class">
+            <h3>Mercedes-Benz C-Class</h3>
+            <ul>
+              <li><span>Пробіг:</span> 110 000 км</li>
+              <li><span>Обʼєм двигуна:</span> 2.0 л</li>
+              <li><span>Рік:</span> 2019</li>
+              <li><span>КПП:</span> Автомат</li>
+              <li><span>Ціна:</span> €52,000</li>
+            </ul>
+            <button class="btn">Залишити заявку</button>
+            </div>
+          </li>
+          <li class="splide__slide">      <div class="car-card">
+            <img src="./src/img/audi-a4.jpg" alt="Audi A4">
+            <h3>Audi A4</h3>
+            <ul>
+              <li><span>Пробіг:</span> 25 000 км</li>
+              <li><span>Обʼєм двигуна:</span> 1.9 л</li>
+              <li><span>Рік:</span> 2021</li>
+              <li><span>КПП:</span> Автомат</li>
+              <li><span>Ціна:</span> €25,000</li>
+            </ul>
+            <button class="btn">Залишити заявку</button>
+          </div>
+          </li>
+          </ul>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
 
     <section id="reviews">
       <h2 class="reveal">Відгуки клієнтів</h2>
@@ -95,6 +156,10 @@
   </main>
 
   <footer>© Sergey Sanin</footer>
-  <script type="module" src="./src/main.js"></script>
+
+  <!-- Slider script -->
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/js/splide.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+
 </body>
 </html>

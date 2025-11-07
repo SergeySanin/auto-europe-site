@@ -118,3 +118,19 @@ detail.addEventListener('click', (e) => {
       1024: { perPage: 2 },
     },
   }).mount();
+
+
+  document.querySelectorAll('.car-card').forEach(card => {
+  const video = card.querySelector('.car-video');
+
+  card.addEventListener('mouseenter', () => {
+    if (video) {
+      video.currentTime = 0;
+      video.play();
+    }
+  });
+
+  card.addEventListener('mouseleave', () => {
+    if (video) video.pause();
+  });
+});

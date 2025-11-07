@@ -505,6 +505,50 @@ section {
   border-radius: 12px;
   margin-bottom: 16px;
 }
+.car-media {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Фото і відео всередині */
+.car-media img,
+.car-media video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: opacity 0.8s ease;
+  display: block;
+}
+
+/* Початковий стан */
+.car-media img {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+}
+
+.car-media video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* При наведенні */
+.car-card:hover .car-media img {
+  opacity: 0;
+}
+
+.car-card:hover .car-media video {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1.02);
+}
+
+
 
 /* Назва авто */
 .car-card h3 {

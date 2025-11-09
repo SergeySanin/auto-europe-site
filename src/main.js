@@ -134,3 +134,107 @@ detail.addEventListener('click', (e) => {
     if (video) video.pause();
   });
 });
+
+
+
+// === Відкриття/закриття карток відгуків ===
+document.addEventListener('click', handleClick);
+
+let activeCard = null;
+let originalCard = null;
+let isReturning = false;
+
+function handleClick(e) {
+  const card = e.target.closest('.review-card');
+
+  // [1] Якщо клік по картці
+  if (card && !activeCard && !isReturning) {
+    openCard(card);
+    return;
+  }
+
+  // [2] Якщо клік по фону — закриваємо
+  if (activeCard && !activeCard.contains(e.target) && !isReturning) {
+    closeCard();
+  }
+}
+
+function openCard(card) {
+  originalCard = card;
+  const rect = card.getBoundingClientRect();
+
+  const clone = card.cloneNode(true);
+  activeCard = clone;
+  clone.classList.add('transitioning');
+  document.body.appendChild(clone);
+
+  Object.assign(clone.style, {
+    position: 'fixed',
+    top: rect.top + 'px',
+    left: rect.left + 'px',
+    width: rect.width + 'px',
+    height: rect.height + 'px',
+    transformOrigin: 'center center',
+    transition: 'transform 0.5s ease, top 0.5s ease, left 0.5s ease',
+    zIndex: 1001,
+    borderRadius: '20px',
+  });
+
+  originalCard.style.opacity = '0';
+  originalCard.style.pointerEvents = 'none';
+
+  document.body.classList.add('overlay-active');
+
+  requestAnimationFrame(() => {
+    const centerX = window.innerWidth / 2;
+    const centerY = window.innerHeight / 2;
+    const translateX = centerX - (rect.left + rect.width / 2);
+    const translateY = centerY - (rect.top + rect.height / 2);
+    clone.style.transform = `translate(${translateX}px, ${translateY}px) scale(1.5)`;
+  });
+}
+
+function closeCard() {
+  if (!activeCard || !originalCard) return;
+  isReturning = true;
+
+  const rect = originalCard.getBoundingClientRect();
+  activeCard.style.transform = 'translate(0,0) scale(1)';
+  activeCard.style.top = rect.top + 'px';
+  activeCard.style.left = rect.left + 'px';
+  activeCard.style.zIndex = '1';
+  document.body.classList.remove('overlay-active');
+
+  activeCard.addEventListener(
+    'transitionend',
+    () => {
+      // [NEW] заміна оригіналу клонованою версією
+      originalCard.replaceWith(activeCard);
+
+      // очищаємо стилі, щоб картка знову поводилася як звичайна
+      activeCard.style.position = '';
+      activeCard.style.top = '';
+      activeCard.style.left = '';
+      activeCard.style.width = '';
+      activeCard.style.height = '';
+      activeCard.style.transform = '';
+      activeCard.style.transition = '';
+      activeCard.style.zIndex = '';
+      activeCard.style.borderRadius = '';
+      activeCard.style.pointerEvents = '';
+      activeCard.style.opacity = '1';
+
+      // скидаємо стани
+      activeCard = null;
+      originalCard = null;
+      isReturning = false;
+    },
+    { once: true }
+  );
+}
+
+
+
+
+
+

@@ -141,7 +141,7 @@ nav ul {
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
-  padding: 1rem 0;
+  padding: 1.3rem 0;
 }
 
 nav a {
@@ -165,10 +165,16 @@ nav button {
   font-size: 18px;
   transition: 0.5s ease;
 }
-nav button:hover {
+.btn:hover {
   color: #FCEE4F;
   background: var(--color-button-dark);
   background: #0096c7;
+}
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  background: #0088cc; /* трохи темніший тон */
+  color: #fffde7; /* легке світлішання тексту */
 }
 
 /* Секції */
@@ -214,11 +220,16 @@ section {
 #hero .btn {  
   font-size: 24px;
   transition: 0.3s ease;
-
 }
 #hero button:hover {
   color:  #FCEE4F;
   background: #0096c7;
+}
+#hero .btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  background: #0088cc;
+  color: #fffde7;
 }
 
 
@@ -771,13 +782,368 @@ body.overlay-active::before {
 
 
 
-
-
-footer {
+/* === Секція Контакти === */
+#contacts {
+  position: relative;
+  background: #ffffff;
+  padding: 80px 0;
   text-align: center;
-  padding: 2rem;
-  background: rgba(0, 0, 0, 0.7);
+  overflow: hidden;
 }
+#contacts::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 160px; /* висота підбирається під зображення */
+  background: url("./img/bg_bottom_contacts.png") no-repeat bottom center;
+  background-size: cover; /* розтягує на всю ширину */
+  z-index: 1;
+}
+/* Вміст поверх */
+.contacts-content {
+  z-index: 2;
+}
+
+
+#contacts h2 {
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text-black);
+  margin-bottom: 40px;
+}
+.contacts-line {
+  max-width: var(--container-width);
+  height: 1px;
+  background-color: #333;
+  opacity: 0.8;
+  margin: 30px auto 50px; /* відступи зверху і знизу */
+}
+
+.contacts-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.contact-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.contact-column h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-gray);
+  margin-bottom: 10px;
+}
+
+.contact-column p,
+.contact-column a {
+  font-size: 24px;
+  color: var(--text-black);
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+/* === Соціальні іконки (Font Awesome) === */
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 10px;
+}
+
+.social-icon {
+  width: 50px;
+  height: 50px;
+  background: #0033ad;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 30px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+
+  /* 🔹 Фіксує "стрибанину" */
+  transform: translateZ(0);
+  will-change: transform;
+
+  /* 🔹 Переніс transition з hover — тепер працює в обидві сторони плавно */
+  transition: transform 0.25s ease-out, background 0.25s ease-out;
+}
+
+.social-icon:hover {
+  background: #FCEE4F;
+  transform: scale(1.1); /* тільки масштаб без зміщення */
+}
+
+.social-icon i {
+  color: #ffffff !important; /* зробити іконку білою */
+  font-size: 30px;
+  transition: color 0.3s ease;
+}
+
+.social-icon:hover i {
+  color: #ffffff; /* залишається білою при наведенні */
+}
+
+
+.contacts-note {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 20px;
+}
+#contacts .btn {
+  font-size: 25px;
+  border-radius: 15px;
+  padding: 15px 50px;
+}
+#contacts .btn:active {
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+  background: #0088cc;
+  color: #fffde7;
+}
+
+/* === Машини на фоні === */
+.car {
+  position: absolute;
+  bottom: 0;
+  width: 450px;
+  opacity: 0.95;
+  z-index: 2;
+  pointer-events: none; /* не заважає клікам */
+}
+
+.car-left {
+  left: 5%;
+}
+
+.car-right {
+  right: 5%;
+  transform: scaleX(-1); /* дзеркально */
+}
+
+
+/* === FOOTER === */
+#footer {
+  background-color: #0E162C;
+  color: #fff;
+  padding: 50px 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-logo {
+  display: flex;
+  justify-content: left;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.footer-logo img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+}
+
+.footer-logo .logo-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.footer-line {
+  width: 100%;
+  height: 1px;
+  background-color: #2d3a52;
+  border: none;
+  margin: 20px 0 40px;
+}
+
+/* === Два рядки з людьми === */
+.footer-person {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #c9d4ec;
+  margin-bottom: 15px;
+}
+
+.person-info {
+  flex: 1;
+  min-width: 250px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.person-info a {
+  color: #c9d4ec;
+  text-decoration: none;
+}
+
+.person-info a:hover {
+  text-decoration: underline;
+}
+
+.person-info i {
+  margin: 0 6px 0 8px;
+  color: #fff;
+}
+
+/* Іконки соцмереж для кожного */
+.person-social {
+  display: flex;
+  gap: 40px;
+  font-size: 22px;
+}
+
+.person-social a {
+  color: #fff;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.person-social a:hover {
+  transform: scale(1.2);
+  color: #007bff;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .footer-person {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .person-social {
+    justify-content: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+}
+
+
+/* === МОДАЛЬНЕ ВІКНО === */
+.modal {
+  display: none; /* спочатку приховане */
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 12px;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: showModal 0.3s ease;
+}
+
+@keyframes showModal {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #333;
+  transition: color 0.2s ease;
+}
+.close-btn:hover { color: #0077c8; }
+
+.modal-content h2 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  background-color: #f8f8f8;
+}
+
+form input:focus,
+form textarea:focus {
+  border-color: #0077c8;
+  outline: none;
+  background-color: #fff;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.checkbox-group input {
+  margin-right: 10px;
+}
+
+/* кнопка */
+.modal .btn {
+  background: #0033AD;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 36px;
+  margin-top: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+.modal .btn:hover {
+  background: #0077c8;
+  color: #ffeb3b;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+}
+.modal .btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+}
+
+
 
 
 

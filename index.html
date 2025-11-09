@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&family=Montserrat:wght@500;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
   <title>Авто з Європи під ключ</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
   <!-- Slider -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/css/splide.min.css">
 <!--Мої стилі-->
@@ -28,7 +31,7 @@
           <li><a href="#catalog" data-section="catalog">Каталог</a></li>
           <li><a href="#reviews" data-section="reviews">Відгуки</a></li>
           <li><a href="#contacts" data-section="contacts">Контакти</a></li>
-          <button class="btn poppins-bold">Залишити заявку</button>
+          <button class="btn poppins-bold" onclick="openModal()"  >Залишити заявку</button>
         </ul>
       </nav>
     </div>
@@ -47,7 +50,7 @@
       <div class="content">
         <h1 class="reveal inter-black">Підбір авто з Європи під ключ</h1>
         <p class="reveal inter-medium">Перевірка, доставка, митне оформлення, сервіс</p>
-        <button class="btn inter-bold reveal">Розпочати підбір авто</button>
+        <button class="btn inter-bold reveal" onclick="openModal()">Розпочати підбір авто</button>
       </div>
     </section>
 
@@ -120,7 +123,7 @@
                 <li><span>КПП:</span> Автомат</li>
                 <li><span>Ціна:</span> €42,000</li>
               </ul>
-              <button class="btn">Залишити заявку</button>
+              <button class="btn" onclick="openModal()">Залишити заявку</button>
             </div>
           </li>
 
@@ -141,7 +144,7 @@
                 <li><span>КПП:</span> Автомат</li>
                 <li><span>Ціна:</span> €52,000</li>
               </ul>
-              <button class="btn">Залишити заявку</button>
+              <button class="btn" onclick="openModal()">Залишити заявку</button>
             </div>
 
           </li>
@@ -164,7 +167,7 @@
                 <li><span>КПП:</span> Автомат</li>
                 <li><span>Ціна:</span> €25,000</li>
               </ul>
-              <button class="btn">Залишити заявку</button>
+              <button class="btn" onclick="openModal()">Залишити заявку</button>
             </div>
 
           </li>
@@ -263,16 +266,146 @@
 
 
 
-    <section id="contacts">
-      <h2 class="reveal">Контакти</h2>
-    </section>
+<!-- === Контакти === -->
+<section id="contacts">
+  <div class="contacts-content">
+      <h2 class="reveal inter-semi-bold">Контакти</h2>
+
+  <div class="reveal contacts-line"></div>
+
+  <div class="container">
+    <div class="reveal contacts-info">
+      <div class="contact-column">
+        <h3 class="label">Телефон:</h3>
+        <p class="inter-medium">+380 975 29 24 68 — Тарас</p>
+        <p class="inter-medium">+380 985 29 96 41 — Юрій</p>
+      </div>
+
+      <div class="reveal contact-column">
+        <h3>E-mail:</h3>
+        <p class="inter-medium"><a href="mailto:carmark21@auto.ru">carmark21@auto.ru</a></p>
+      </div>
+
+      <div class="reveal contact-column">
+        <h3>Соц. мережі:</h3>
+        <div class="social-links">
+          <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Telegram"><i class="fa-solid fa-paper-plane"></i></a>
+          <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a>
+          <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="reveal contacts-note">
+      Або скористайтеся формою заявки для швидкого зв'язку
+    </p>
+
+    <button class="reveal btn" onclick="openModal()">Залишити заявку</button>
+  </div>
+
+    <!-- Фонові машини -->
+  <img src="./src/img/audi.png" alt="Audi" class="car car-left">
+  <img src="./src/img/audi.png" alt="Audi" class="car car-right">
+
+  </div>
+</section>
+
   </main>
 
-  <footer>© Sergey Sanin</footer>
+  
+  
+  
+  <footer id="footer">
+  <div class="reveal container footer-container">
+
+    <!-- Логотип -->
+    <div class="footer-logo">
+      <a href="#hero" class="logo-link">
+        <img src="./src/img/logo.png" alt="AutoEurope Ukraine logo" class="logo-img">
+        <span class="logo-text">AutoEurope Ukraine</span>
+      </a>
+    </div>
+
+    <hr class="footer-line">
+
+    <!-- Інформація про розробника і дизайнера -->
+      <!-- Розробник -->
+    <div class="footer-person">
+      <div class="person-info">
+        <strong>Розробник сайту:</strong> © 2025 Санін Сергій • 
+        <i class="fa-solid fa-phone"></i> 1 (234) 511-74-68 • 
+        <i class="fa-solid fa-envelope"></i> 
+        <a href="mailto:sergey@example.com">sergey@example.com</a>
+      </div>
+      <div class="person-social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <!-- Дизайнер -->
+    <div class="footer-person">
+      <div class="person-info">
+        <strong>Дизайнер сайту:</strong> © 2025 Юлія Зварикіна • 
+        <i class="fa-solid fa-phone"></i> +380 505 772 124 • 
+        <i class="fa-solid fa-envelope"></i> 
+        <a href="mailto:design@example.com">design@example.com</a>
+      </div>
+      <div class="person-social">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-telegram"></i></a>
+        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+
+<!-- Модальне вікно заявки -->
+<div id="request-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2>Залишити заявку</h2>
+
+    <form id="request-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="2c4908d7-9e83-4c09-8590-c223d5f79060">
+      <label for="name">Ім’я *</label>
+      <input type="text" id="name" name="name" placeholder="Введіть ваше ім’я" required>
+
+      <label for="phone">Номер телефону *</label>
+      <input type="tel" id="phone" name="phone" placeholder="+380..." required>
+
+      <label for="car">Марка та модель авто</label>
+      <input type="text" id="car" name="car" placeholder="Наприклад: Audi A4">
+
+      <label for="budget">Бюджет</label>
+      <input type="text" id="budget" name="budget" placeholder="Ваш бюджет">
+
+      <label for="comment">Коментар</label>
+      <textarea id="comment" name="comment" rows="3" placeholder="Ваш коментар..."></textarea>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="agreement" required>
+        <label for="agreement">Я даю згоду на обробку персональних даних</label>
+      </div>
+
+      <button type="submit" class="btn">Надіслати заявку</button>
+    </form>
+  </div>
+</div>
+
+
 
   <!-- Slider script -->
 <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/js/splide.min.js"></script>
 <script type="module" src="./src/main.js"></script>
+<script src="./src/modal.js"></script>
 
 </body>
 </html>

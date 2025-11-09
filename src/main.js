@@ -234,6 +234,63 @@ function closeCard() {
 }
 
 
+// === Плавний скрол по якорях з урахуванням фіксованого хедера ===
+// 1) обчислюємо висоту хедера (якщо він fixed)
+const header = document.querySelector('header');
+function headerOffset() {
+  return header ? header.offsetHeight - 10 : 0;
+}
+
+// 2) універсальна функція скролу до елемента
+function smoothScrollTo(hash) {
+  if (!hash || hash === '#') return;
+  const target = document.querySelector(hash);
+  if (!target) return;
+
+  const y = target.getBoundingClientRect().top + window.pageYOffset - (headerOffset() + 8); // + невеликий зазор
+  window.scrollTo({ top: y, behavior: 'smooth' });
+}
+
+// 3) меню: всі <a href="#..."> в <nav>
+document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    smoothScrollTo(link.getAttribute('href'));
+  });
+});
+
+// 4) будь-які кнопки/елементи з data-scroll="#id"
+document.querySelectorAll('[data-scroll]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    smoothScrollTo(el.dataset.scroll);
+  });
+});
+
+document.getElementById("request-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  fetch(form.action, {
+    method: "POST",
+    body: new FormData(form),
+    headers: { 'Accept': 'application/json' }
+  }).then(response => {
+    if (response.ok) {
+      alert("✅ Заявку успішно відправлено!");
+      form.reset();
+      closeModal();
+    } else {
+      alert("❌ Помилка при відправленні!");
+    }
+  });
+});
+
+
+
+
+
+
 
 
 

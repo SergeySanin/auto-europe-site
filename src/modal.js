@@ -1,19 +1,14 @@
 // === МОДАЛЬНЕ ВІКНО ===
-function openModal() {
-  const modal = document.getElementById('request-modal');
-  modal.style.display = 'flex';
+export function openModal() {
+  document.getElementById('request-modal').style.display = 'flex';
 }
 
-function closeModal() {
-  const modal = document.getElementById('request-modal');
-  modal.style.display = 'none';
+export function closeModal() {
+  document.getElementById('request-modal').style.display = 'none';
 }
 
-// коли сторінка завантажена
 document.addEventListener('DOMContentLoaded', () => {
   const closeBtn = document.querySelector('.close-btn');
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeModal);
-  }
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
 });
+

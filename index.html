@@ -2,6 +2,13 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="./src/img/favicon-96x96.png" sizes="96x96" />
+<link rel="icon" type="image/svg+xml" href="./src/img/favicon.svg" />
+<link rel="shortcut icon" href="./src/img/favicon.ico" />
+<link rel="apple-touch-icon" sizes="180x180" href="./src/img/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="MyWebSite" />
+<link rel="manifest" href="./src/img/site.webmanifest" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;900&family=Montserrat:wght@500;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
   <title>Авто з Європи під ключ</title>
@@ -18,6 +25,25 @@
   <!-- Навігація -->
   <header>
     <div class="container">
+
+  <!-- MOBILE BAR -->
+      <div class="mobile-bar">
+        <a href="#hero" class="logo-link mobile-logo">
+          <img src="./src/img/logo.png" alt="AutoEurope Ukraine logo" class="logo-img">
+        </a>
+
+        <div class="mobile-actions">
+          <a class="m-social" href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a class="m-social" href="https://wa.me/380975292468" target="_blank" aria-label="Написати у WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a class="m-social" href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+
+          <button class="burger" type="button" id="burgerBtn" aria-label="Відкрити меню">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- DESKTOP NAV -->
       <nav class="montserrat-medium">
         <ul>
           <li class="logo">
@@ -36,6 +62,46 @@
       </nav>
     </div>
   </header>
+
+    <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <button class="mobile-close" type="button" id="menuClose" aria-label="Закрити меню">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="mobile-menu-inner">
+      <div class="mobile-menu-brand">
+        <img src="./src/img/logo.png" alt="AutoEurope Ukraine logo" class="mobile-menu-logo">
+        <div class="mobile-menu-title">AutoEurope Ukraine</div>
+      </div>
+
+      <nav class="mobile-nav">
+        <a href="#hero" class="mobile-link">Головна</a>
+        <a href="#services" class="mobile-link">Послуги</a>
+        <a href="#catalog" class="mobile-link">Каталог</a>
+        <a href="#reviews-mobile" class="mobile-link">Відгуки</a>
+      </nav>
+
+      <div class="mobile-phones">
+        <div class="mobile-phone">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+380975292468" class="phone-link">+380 975 29 24 68</a>
+        </div>
+        <div class="mobile-phone">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+380985299641" class="phone-link">+380 985 29 96 41</a>
+        </div>
+      </div>
+
+      <div class="social-links">
+                <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
+                <a href="#" class="social-icon" aria-label="Telegram"><i class="fa-solid fa-paper-plane"></i></a>
+                <a href="https://www.facebook.com/taras.klevanskij" target="_blank" aria-label="Facebook Taras Klevanskij" class="social-icon"><i class="fa-brands fa-square-facebook"></i></a>
+                <a href="https://wa.me/380975292468" target="_blank" aria-label="Написати у WhatsApp" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
+              </div>
+          </div>
+        </div>
+
 
   <!-- Основний контент -->
   <main>
@@ -77,7 +143,7 @@
           <p>Митне оформлення</p>
         </div>
         <div class="service-card reveal">
-          <img src="./src/img/win_icon.png" alt="Сертифікація">
+          <img src="./src/img/sert_icon.png" alt="Сертифікація">
           <p>Сертифікація</p>
         </div>
         <div class="service-card reveal">
@@ -183,7 +249,9 @@
 <section id="reviews">
   <h2 class="inter-semi-bold reveal">Відгуки клієнтів</h2>
 
-  <div class="reviews-row reveal">
+  <div class="reviews-wrapper reveal" id="reviewsWrapper">
+    <div class="splide__track">
+  <div class="reviews-row">
     <div class="review-card">
       <div class="review-header">
         <img src="./src/img/review1.png" alt="Олег Кравченко">
@@ -261,8 +329,117 @@
         Все швидко, чесно і без зайвих слів. Машина в чудовому стані, сервіс — топ!
       </p>
     </div>
+    </div>
+    </div>
   </div>
 </section>
+
+
+<!-- Мобільна версія: слайдер відгуків (показується тільки на мобілці) -->
+<section id="reviews-mobile">
+  <h2 class="inter-semi-bold reveal">Відгуки клієнтів</h2>
+
+  <div class="reviews-wrapper reveal">
+    <div class="splide" id="reviewsSplideMobile" aria-label="Відгуки клієнтів (мобільний слайдер)">
+      <div class="splide__track">
+        <ul class="splide__list">
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review1.png" alt="Олег Кравченко">
+                <div>
+                  <h3>Олег Кравченко</h3>
+                  <p>Volkswagen Tiguan 2020</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Замовляв авто через цю компанію — все на найвищому рівні! Підбір, перевірка, доставка — професіонали!
+              </p>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review2.png" alt="Марина Коваленко">
+                <div>
+                  <h3>Марина Коваленко</h3>
+                  <p>BMW X3 2021</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Відмінна команда! Допомогли з вибором Mercedes, організували доставку та оформлення. Рекомендую!
+              </p>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review3.png" alt="Андрій Соколов">
+                <div>
+                  <h3>Андрій Соколов</h3>
+                  <p>Skoda Superb 2021</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Замовляв авто з Європи вперше. Команда все пояснила, підібрали гарний варіант і зробили перевірку.
+              </p>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review4.png" alt="Олександр Петренко">
+                <div>
+                  <h3>Олександр Петренко</h3>
+                  <p>BMW X3 2023</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Дуже задоволений співпрацею! Все чітко і без затримок. Рекомендую!
+              </p>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review5.png" alt="Дмитро Іваненко">
+                <div>
+                  <h3>Дмитро Іваненко</h3>
+                  <p>Audi A4 2022</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Технічний огляд і митне оформлення пройшли швидко. Все чесно і прозоро!
+              </p>
+            </div>
+          </li>
+
+          <li class="splide__slide">
+            <div class="review-card">
+              <div class="review-header">
+                <img src="./src/img/review6.png" alt="Ірина Мельник">
+                <div>
+                  <h3>Ірина Мельник</h3>
+                  <p>Volkswagen Tiguan 2020</p>
+                </div>
+              </div>
+              <p class="review-text">
+                Все швидко, чесно і без зайвих слів. Машина в чудовому стані, сервіс — топ!
+              </p>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 
 
@@ -277,13 +454,13 @@
     <div class="reveal contacts-info">
       <div class="contact-column">
         <h3 class="label">Телефон:</h3>
-        <p class="inter-medium">+380 975 29 24 68 — Тарас</p>
-        <p class="inter-medium">+380 985 29 96 41 — Юрій</p>
+        <p class="inter-medium"><a href="tel:+380975292468" class="phone-link">+380 975 29 24 68</a></p>
+        <p class="inter-medium"><a href="tel:+380985299641" class="phone-link">+380 985 29 96 41</a></p>
       </div>
 
       <div class="reveal contact-column">
         <h3>E-mail:</h3>
-        <p class="inter-medium"><a href="mailto:carmark21@auto.ru">carmark21@auto.ru</a></p>
+        <p class="inter-medium"><a href="mailto:autofromeurope.info@gmail.com" class="email-link">autofromeurope.info@gmail.com</a></p>
       </div>
 
       <div class="reveal contact-column">
@@ -291,8 +468,8 @@
         <div class="social-links">
           <a href="#" class="social-icon" aria-label="Instagram"><i class="fa-brands fa-square-instagram"></i></a>
           <a href="#" class="social-icon" aria-label="Telegram"><i class="fa-solid fa-paper-plane"></i></a>
-          <a href="#" class="social-icon" aria-label="Facebook"><i class="fa-brands fa-square-facebook"></i></a>
-          <a href="#" class="social-icon" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/taras.klevanskij" target="_blank" aria-label="Facebook Taras Klevanskij" class="social-icon"><i class="fa-brands fa-square-facebook"></i></a>
+          <a href="https://wa.me/380975292468" target="_blank" aria-label="Написати у WhatsApp" class="social-icon"><i class="fa-brands fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
@@ -305,8 +482,8 @@
   </div>
 
     <!-- Фонові машини -->
-  <img src="./src/img/audi.png" alt="Audi" class="car car-left">
-  <img src="./src/img/audi.png" alt="Audi" class="car car-right">
+  <img src="./src/img/bmv.png" alt="Bmv" class="car car-left">
+  <img src="./src/img/mercedes_footer.png" alt="Mercedes" class="car car-right">
 
   </div>
 </section>
@@ -333,32 +510,32 @@
       <!-- Розробник -->
     <div class="footer-person">
       <div class="person-info">
-        <strong>Розробник сайту:</strong> © 2025 Санін Сергій • 
-        <i class="fa-solid fa-phone"></i> 1 (234) 511-74-68 • 
-        <i class="fa-solid fa-envelope"></i> 
-        <a href="mailto:sergey@example.com">sergey@example.com</a>
+        <strong>Розробник сайту:</strong> © 2025 Санін Сергій<span class="dot-hidden">•</span> 
+        <a href="tel:+380962472248" class="phone-link"><i class="fa-solid fa-phone"></i> +380962472248
+</a><span class="dot-hidden">•</span> 
+        <a href="mailto:sergey.s4nin@gmail.com" class="email-link"><i class="fa-solid fa-envelope"></i>sergey.s4nin@gmail.com</a>
       </div>
       <div class="person-social">
-        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-telegram"></i></a>
-        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/SergeyS4nin" target="_blank" aria-label="Facebook розробника"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://instagram.com/sevaindahaus" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://t.me/Sergey_S4nin" target="_blank" aria-label="Написати у Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://wa.me/380962472248" target="_blank" aria-label="Написати у WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
     </div>
 
     <!-- Дизайнер -->
     <div class="footer-person">
       <div class="person-info">
-        <strong>Дизайнер сайту:</strong> © 2025 Юлія Зварикіна • 
-        <i class="fa-solid fa-phone"></i> +380 505 772 124 • 
-        <i class="fa-solid fa-envelope"></i> 
-        <a href="mailto:design@example.com">design@example.com</a>
+        <strong>Дизайнер сайту:</strong> © 2025 Юлія Зварикіна<span class="dot-hidden">•</span> 
+        <a href="tel:+380505772124" class="phone-link"><i class="fa-solid fa-phone"></i> +380505772124
+</a><span class="dot-hidden">•</span> 
+        <a href="mailto:design@example.com" class="email-link"><i class="fa-solid fa-envelope"></i>design@example.com</a>
       </div>
       <div class="person-social">
-        <a href="#"><i class="fa-brands fa-facebook"></i></a>
-        <a href="#"><i class="fa-brands fa-instagram"></i></a>
-        <a href="#"><i class="fa-brands fa-telegram"></i></a>
-        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.facebook.com/yulya.zvarykina" target="_blank" aria-label="Facebook дизайнера"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://instagram.com/????????????" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://t.me/yulya_zvarykina27" target="_blank" aria-label="Написати у Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://wa.me/380505772124" target="_blank" aria-label="Написати у WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
     </div>
 
@@ -374,12 +551,17 @@
     <h2>Залишити заявку</h2>
 
     <form id="request-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="2c4908d7-9e83-4c09-8590-c223d5f79060">
+      <input type="hidden" name="access_key" value="7851f2f2-b9c6-4f42-9087-5eed390486d4">
+      <input type="hidden" name="replyto" value="autofromeurope.info@auto.ua">
+
       <label for="name">Ім’я *</label>
       <input type="text" id="name" name="name" placeholder="Введіть ваше ім’я" required>
 
       <label for="phone">Номер телефону *</label>
       <input type="tel" id="phone" name="phone" placeholder="+380..." required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Введіть ваш email">
 
       <label for="car">Марка та модель авто</label>
       <input type="text" id="car" name="car" placeholder="Наприклад: Audi A4">
@@ -391,9 +573,15 @@
       <textarea id="comment" name="comment" rows="3" placeholder="Ваш коментар..."></textarea>
 
       <div class="checkbox-group">
-        <input type="checkbox" id="agreement" required>
-        <label for="agreement">Я даю згоду на обробку персональних даних</label>
+        <label class="checkbox">
+          <input type="checkbox" id="agreement" required>
+          <span class="checkmark"></span>
+          <span class="checkbox-text">
+            Я даю згоду на обробку персональних даних
+          </span>
+        </label>
       </div>
+
 
       <button type="submit" class="btn">Надіслати заявку</button>
     </form>
@@ -405,7 +593,6 @@
   <!-- Slider script -->
 <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide/dist/js/splide.min.js"></script>
 <script type="module" src="./src/main.js"></script>
-<script src="./src/modal.js"></script>
 
 </body>
 </html>

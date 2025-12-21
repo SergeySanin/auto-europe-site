@@ -253,6 +253,9 @@ section {
   padding: 100px 20px;
   text-align: center;
 }
+section#services {
+  min-height: 75vh;
+}
 
 #services .section-title {
   font-size: 44px;
@@ -298,7 +301,10 @@ section {
   width: 64px;
   height: 64px;
   margin-bottom: 15px;
-  filter: none; /* прибирає можливу тінь */
+  box-shadow: none;
+  background: transparent;
+  border-radius: 0;
+  filter: none;
 }
 
 /* Текст */
@@ -309,27 +315,6 @@ section {
   line-height: 1.3;
 }
 
-/* Адаптив */
-@media (max-width: 768px) {
-  #services .section-title {
-    font-size: 28px;
-    margin-bottom: 40px;
-  }
-
-  .service-card {
-    padding: 20px 15px;
-    background: #FFFFE6;
-  }
-
-  .service-card img {
-    width: 56px;
-    height: 56px;
-  }
-
-  .service-card p {
-    font-size: 16px;
-  }
-}
 #services {
   position: relative;
 }
@@ -668,6 +653,10 @@ section {
 
 
 /* === Секція відгуків === */
+/* За замовчуванням: показуємо оригінальний #reviews, ховаємо мобільний */
+#reviews-mobile {
+  display: none;
+}
 #reviews {
   background: var(--bg-secondary);
   color: #fff;
@@ -675,7 +664,7 @@ section {
   min-height: auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;  /* 🔹 замість center */
+  justify-content: flex-start; 
   align-items: center;
   overflow: hidden;
   padding: 80px 0 90px;
@@ -694,7 +683,7 @@ section {
 .reviews-row {
   display: flex;
   justify-content: space-between;
-  align-items: stretch; /* 🔹 головне! робить усі картки однієї висоти */
+  align-items: stretch;
   width: 100%;
   height: auto;
   padding: 0 60px;
@@ -783,6 +772,21 @@ body.overlay-active::before {
 
 
 /* === Секція Контакти === */
+.phone-link, .email-link {
+  display: inline-flex;
+  transition: all ease 0.5s;
+}
+.phone-link:hover, .email-link:hover {
+  cursor: pointer;
+  color: var(--color-button);
+  transform: scale(1.1);
+}
+footer .phone-link:hover {
+  transform: none;
+}
+.email-link:hover {
+  color: var(--color-button);
+}
 #contacts {
   position: relative;
   background: #ffffff;
@@ -870,11 +874,11 @@ body.overlay-active::before {
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
   cursor: pointer;
 
-  /* 🔹 Фіксує "стрибанину" */
+  /* Фіксує */
   transform: translateZ(0);
   will-change: transform;
 
-  /* 🔹 Переніс transition з hover — тепер працює в обидві сторони плавно */
+  /* Переніс transition з hover — тепер працює в обидві сторони плавно */
   transition: transform 0.25s ease-out, background 0.25s ease-out;
 }
 
@@ -913,7 +917,7 @@ body.overlay-active::before {
 /* === Машини на фоні === */
 .car {
   position: absolute;
-  bottom: 0;
+  bottom: -50px;
   width: 450px;
   opacity: 0.95;
   z-index: 2;
@@ -926,7 +930,8 @@ body.overlay-active::before {
 
 .car-right {
   right: 5%;
-  transform: scaleX(-1); /* дзеркально */
+  width: 385px;
+  bottom: -25px;
 }
 
 
@@ -972,7 +977,7 @@ body.overlay-active::before {
   margin: 20px 0 40px;
 }
 
-/* === Два рядки з людьми === */
+/* === Два рядки для розробника і дизайнера === */
 .footer-person {
   display: flex;
   justify-content: space-between;
@@ -986,7 +991,7 @@ body.overlay-active::before {
   flex: 1;
   min-width: 250px;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1;
   text-align: left;
 }
 
@@ -1109,12 +1114,70 @@ form textarea:focus {
   outline: none;
   background-color: #fff;
 }
+form textarea {
+  resize: none;
+}
 
 .checkbox-group {
+  margin: 16px 0;
+}
+
+.checkbox {
   display: flex;
   align-items: center;
-  margin-top: 10px;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
 }
+
+/* ховаємо стандартний чекбокс */
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* кастомний квадрат */
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cfcfcf;
+  border-radius: 4px;
+  background: #f4f4f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* галочка */
+.checkmark::after {
+  content: "✔";
+  font-size: 14px;
+  color: #0033ad;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.15s ease;
+}
+
+/* checked */
+.checkbox input:checked + .checkmark {
+  border-color: #0033ad;
+  background: #eaf0ff;
+}
+
+.checkbox input:checked + .checkmark::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* текст */
+.checkbox-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
 
 .checkbox-group input {
   margin-right: 10px;
@@ -1145,11 +1208,6 @@ form textarea:focus {
 
 
 
-
-
-
-
-
 /* Адаптивність */
 @media (max-width: 1024px) {
   nav a.btn {
@@ -1157,3 +1215,610 @@ form textarea:focus {
     padding: 0.6rem 1.2rem;
   }
 }
+
+/* ===== MOBILE HEADER ===== */
+.mobile-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.m-social {
+  width: 34px;
+  height: 34px;
+  font-size: 25px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.burger {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.fa-solid {
+  color: blue;
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: #fff;
+  z-index: 2000;
+  display: none;
+}
+
+.mobile-menu.is-open {
+  display: block;
+}
+
+.mobile-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+  color: #111;
+}
+
+.mobile-menu-inner {
+  min-height: 100%;
+  padding: 70px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+
+.mobile-menu-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mobile-menu-title {
+  font-weight: 700;
+  font-size: 25px;
+  color: #111;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.mobile-link {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+}
+
+.mobile-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.mobile-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+}
+
+.mobile-phone a {
+  color: #111;
+  text-decoration: none;
+}
+
+.mobile-socials {
+  margin-top: auto;
+  display: flex;
+  gap: 16px;
+}
+
+.mobile-socials a {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0033AD;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+html, body{ max-width: 100%; overflow-x: hidden; }
+
+.container{
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+img, video{ max-width: 100%; height: auto; display: block; }
+
+
+                                     /* ===== RESPONSIVE SWITCH ===== */
+@media (max-width: 1500px) {
+.reviews-row {
+    flex-wrap: wrap;
+    justify-content: center; /* щоб було красиво по центру */
+  }
+
+  .review-card {
+    flex: 0 0 calc(33.333% - 20px); /* 3 картки в ряд -> 2 ряди для 6 карток */
+    max-width: calc(33.333% - 20px);
+  }
+}
+@media (max-width: 1115px) {
+  .contacts-info .contact-column:last-child {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .contacts-info .contact-column:last-child .social-links {
+    justify-content: center;
+  }
+}
+
+
+@media (max-width: 1000px) {
+  .review-card {
+    flex: 0 0 calc(50% - 20px); /* 2 картки в ряд */
+    max-width: calc(50% - 20px);
+  }
+}
+@media (max-width: 955px) {
+  .footer-person {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .person-social {
+    margin-top: 6px;
+  }
+}
+
+
+@media (max-width: 870px) {
+  header nav { display: none; }      /* ховаємо десктоп-меню */
+  .mobile-bar { display: flex; }     /* показуємо мобільну панель */
+}
+@media (max-width: 865px) {
+  .contacts-info .contact-column:nth-child(2) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 850px) {
+  .car-left {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .service-detail.from-left .detail-content,
+  .service-detail.active.from-right .detail-content {
+    width: 50%;
+  }
+}
+
+@media (max-width: 768px) {
+header {
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .container {
+    width: 100%;
+  }
+
+  /*=== Секція наші послуги ===*/
+  .services-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px; /* можеш під себе */
+  }
+
+  /* щоб картки не роздувалися */
+  .service-card{
+    width: 100%;
+  }
+
+  /* щоб іконки не ламали висоту */
+  .service-card img{
+    max-width: 80px; /* або твій розмір */
+    height: auto;
+  }
+
+  .service-detail.from-left .detail-content {
+    width: 75%;
+  }
+  .service-detail.from-top .detail-content {
+    height: 75%;
+  }
+    .service-detail.from-right .detail-content {
+    width: 75%;
+  }
+    .service-detail.from-bottom .detail-content {
+    height: 75%;
+  }
+
+  /* === КАТАЛОГ (SLIDER) — МОБІЛКА === */
+  /* кожен слайд — flex і центрує картку */
+  .splide__slide {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* сама картка */
+  .car-card {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 22px 20px 26px;
+    border-radius: 22px;
+  }
+
+  /* фото */
+  .car-media {
+    height: 240px;
+    border-radius: 18px;
+  }
+
+  /* заголовок авто */
+  .car-card h3 {
+    font-size: 26px;
+    margin: 18px 0 14px;
+  }
+
+  /* характеристики */
+  .car-card ul {
+    font-size: 16px;
+    gap: 10px;
+  }
+
+  /* кнопка */
+  .car-card .btn {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  /* Прибираємо стрілки */
+  .splide__arrow {
+    display: none;
+  }
+
+  /* пагінація */
+  .splide__pagination {
+    bottom: -18px;
+  }
+/* === SPLIDE PAGINATION: полоски === */
+/* контейнер пагінації */
+.splide__pagination {
+  position: relative;
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+}
+
+/* пасивні полоски */
+.splide__pagination__page {
+  width: 64px;
+  height: 4px;
+  background: rgba(0,0,0,.2);
+  border-radius: 999px;
+  margin: 0 8px;
+  opacity: 1;
+  border: none;
+  pointer-events: none; /* кліки будемо ловити інакше */
+}
+
+/* вимикаємо стандартний active */
+.splide__pagination__page.is-active {
+  background: #0F172A;
+}
+
+/* активний індикатор */
+.splide-pagination-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  width: 96px;
+  background: #0b1630;
+  border-radius: 999px;
+  transition: transform .35s cubic-bezier(.4,0,.2,1);
+}
+
+                     /* На мобілці: ховаємо оригінальний #reviews, показуємо мобільний слайдер */
+  #reviews {
+    display: none;
+  }
+  /* Секція як на макеті */
+  #reviews-mobile {
+    height: 100vh;
+    background: var(--bg-secondary);
+    color: var(--text-white);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 48px 0 34px;
+    position: relative;
+  }
+
+    #reviews-mobile .reviews-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center; /* центруємо по вертикалі */
+  }
+    #reviews-mobile .splide {
+    width: 100%;
+    height: 100%;
+  }
+
+  #reviews-mobile h2 {
+    text-align: center;
+    margin: 0 0 18px;
+    color: var(--text-white);
+    flex: 0 0 auto;
+    font-size: 40px;
+  }
+
+  /* “Повітря” з боків, щоб картка не липла */
+  #reviews-mobile .splide__track {
+    height: 100%;
+    padding: 0 18px; /* відступи з боків */
+  }
+    #reviews-mobile .splide__list {
+    height: 100%;
+  }
+  #reviews-mobile .splide__slide {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Картка */
+#reviews-mobile .review-card {
+  width: 100%;
+  max-width: 70%;
+
+  min-height: 70%;
+  padding: 18px 20px;
+
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.25);
+}
+
+  /* Шапка */
+  #reviews-mobile .review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  #reviews-mobile .review-header img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: 0 0 46px;
+  }
+
+#reviews-mobile .review-header h3 {
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+#reviews-mobile .review-header p {
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+  /* Текст */
+ #reviews-mobile .review-text {
+font-size: 25px;
+line-height: 1.5;
+margin-top: 6px;
+}
+
+  /* Пагінація “рисками” */
+  #reviews-mobile .splide__pagination {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 22px 0 0 !important;
+    padding: 0 !important;
+    bottom: 10px;
+  }
+
+  #reviews-mobile .splide__pagination__page {
+    width: 80px;
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.28);
+    opacity: 1;
+    margin: 0 !important;
+  }
+
+  #reviews-mobile .splide__pagination__page.is-active {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  /*== Машини у футері==*/
+  .car-left {
+  left: 0%;
+  bottom: -62px;
+  width: 380px;
+}
+.car-right {
+    right: 0%;
+    width: 310px;
+    bottom: -25px;
+}
+.contacts-info {
+  gap: 5px;
+}
+.contact-column a {
+  font-size: 19px;
+}
+
+
+
+}
+@media (max-width: 745px) {
+.footer-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+  .person-info {
+  flex: 1;
+  min-width: 250px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: left;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  text-align: center;
+  align-items: center;
+
+  white-space: normal;
+
+}
+
+.dot-hidden {
+  display: none;
+}
+.person-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+}
+
+
+
+
+
+@media (max-width: 420px) {
+  .services-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 320px) and (max-width: 645px) {
+#hero {
+  min-height: 60vh;
+}
+#hero h1 {
+  font-size: 29px;
+}
+#hero p {
+  font-size: 19px;
+}
+#services .section-title {
+  font-size: 35px;
+}
+.service-detail.from-left .detail-content {
+  width: 100%;
+  max-height: 80%;
+  overflow: auto;
+}
+.detail-content h3 {
+  font-size: 30px;
+}
+.service-detail.from-right .detail-content {
+  width: 100%;
+  max-height: 80%;
+  overflow: auto;
+}
+  #reviews-mobile .review-header{
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+    #reviews-mobile .review-header img{
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+  }
+  #reviews-mobile .review-header h3{ font-size: 22px; }
+  #reviews-mobile .review-header p{ font-size: 14px; }
+  #reviews-mobile .review-text{ font-size: 16px; }
+  .contact-column a {
+    font-size: 19px;
+  }
+  .car-left {
+    display: none;
+  }
+.modal-content {
+  max-height: 90vh;
+}
+.mobile-menu-inner {
+  height: 100vh;
+}
+}
+

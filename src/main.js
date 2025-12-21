@@ -1,3 +1,8 @@
+import { openModal, closeModal } from './modal.js';
+window.openModal = openModal;
+window.closeModal = closeModal;
+
+
 // === Плавна поява секцій ===
 const revealEls = document.querySelectorAll('.reveal');
 
@@ -137,8 +142,23 @@ detail.addEventListener('click', (e) => {
 
 
 
+
+
 // === Відкриття/закриття карток відгуків ===
-document.addEventListener('click', handleClick);
+function toggleReviewCardZoom() {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+  if (isMobile) {
+    document.removeEventListener('click', handleClick);
+    return;
+  }
+
+  document.addEventListener('click', handleClick);
+}
+
+toggleReviewCardZoom();
+window.addEventListener("resize", toggleReviewCardZoom);
+
 
 let activeCard = null;
 let originalCard = null;
@@ -285,6 +305,93 @@ document.getElementById("request-form").addEventListener("submit", function(e) {
     }
   });
 });
+
+
+// ===== MOBILE MENU TOGGLE =====
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const menuClose = document.getElementById('menuClose');
+
+function openMobileMenu() {
+  if (!mobileMenu) return;
+  mobileMenu.classList.add('is-open');
+  mobileMenu.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileMenu() {
+  if (!mobileMenu) return;
+  mobileMenu.classList.remove('is-open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+burgerBtn?.addEventListener('click', openMobileMenu);
+menuClose?.addEventListener('click', closeMobileMenu);
+
+// закривати меню при кліку на пункт
+document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(a => {
+  a.addEventListener('click', () => closeMobileMenu());
+});
+
+
+
+
+
+// ініціалізація Splide (тільки коли мобілка)
+let reviewsMobileSplide = null;
+
+function mountReviewsMobileSplide() {
+  const el = document.querySelector("#reviewsSplideMobile");
+  if (!el) return;
+
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+
+  // якщо мобілка — монтуємо (якщо ще не змонтовано)
+  if (isMobile && !reviewsMobileSplide) {
+    reviewsMobileSplide = new Splide(el, {
+      type: "loop",
+      perPage: 1,
+      perMove: 1,
+      gap: "16px",
+      pagination: true,
+      arrows: true,
+      autoplay: true,
+      interval: 3500,
+      pauseOnHover: true,
+      pauseOnFocus: true,
+    });
+
+    reviewsMobileSplide.mount();
+  }
+
+  // якщо НЕ мобілка — зносимо
+  if (!isMobile && reviewsMobileSplide) {
+    reviewsMobileSplide.destroy(true);
+    reviewsMobileSplide = null;
+  }
+}
+
+window.addEventListener("load", mountReviewsMobileSplide);
+window.addEventListener("resize", mountReviewsMobileSplide);
+
+new Splide(el, {
+  type: "loop",
+  perPage: 1,
+  perMove: 1,
+  gap: "18px",
+  peek: { before: 0, after: 70 }, // видно частину наступної картки
+  pagination: true,
+  arrows: false,
+  autoplay: true,
+  interval: 3500,
+  pauseOnHover: true,
+  pauseOnFocus: true,
+}).mount();
+
+
+
+
 
 
 

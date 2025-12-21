@@ -380,7 +380,7 @@ new Splide(el, {
   perPage: 1,
   perMove: 1,
   gap: "18px",
-  peek: { before: 0, after: 70 }, // видно частину наступної картки
+  peek: { before: 0, after: 70 },
   pagination: true,
   arrows: false,
   autoplay: true,

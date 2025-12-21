@@ -792,7 +792,7 @@ footer .phone-link:hover {
   background: #ffffff;
   padding: 80px 0;
   text-align: center;
-  overflow: hidden;
+  overflow: visible;
 }
 #contacts::after {
   content: "";
@@ -809,6 +809,16 @@ footer .phone-link:hover {
 .contacts-content {
   z-index: 2;
 }
+#contacts .container { 
+  position: relative; 
+  z-index: 3; 
+}
+
+#contacts .car {
+  z-index: 2;
+  pointer-events: none;
+}
+
 
 
 #contacts h2 {
